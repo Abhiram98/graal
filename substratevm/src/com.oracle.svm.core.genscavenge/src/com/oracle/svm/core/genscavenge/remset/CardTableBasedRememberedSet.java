@@ -105,7 +105,7 @@ public class CardTableBasedRememberedSet implements RememberedSet {
 
     @Override
     @Uninterruptible(reason = CALLED_FROM_UNINTERRUPTIBLE_CODE, mayBeInlined = true)
-    public UnsignedWord getObjectStartOffset(Pointer objPtr) {
+    public UnsignedWord getOffsetForObjectInUnalignedChunk(Pointer objPtr) {
         return UnalignedChunkRememberedSet.getObjectStartOffset(objPtr);
     }
 
