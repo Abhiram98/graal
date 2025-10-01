@@ -467,13 +467,13 @@ public interface FileSystem {
      * @throws SecurityException if the {@link FileSystem} implementation denied the operation
      * @since 25.0.0
      */
-    default long getUnallocatedSpace(Path path) throws IOException {
+    default long getFileStoreUnallocatedSpace(Path path) throws IOException {
         throw new UnsupportedOperationException("UnallocatedSpace is not supported");
     }
 
     /**
      * Returns the number of bytes available to this Java virtual machine on the file store that
-     * contains the given {@code path}. Unlike {@link #getUnallocatedSpace(Path)}, this method
+     * contains the given {@code path}. Unlike {@link #getFileStoreUnallocatedSpace(Path)}, this method
      * accounts for operating system-level restrictions, user quotas, and file system permissions,
      * and therefore may return a smaller value. If the available space exceeds
      * {@link Long#MAX_VALUE}, {@code Long.MAX_VALUE} is returned. Note that the returned value may
