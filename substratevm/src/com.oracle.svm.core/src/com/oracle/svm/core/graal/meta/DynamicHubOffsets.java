@@ -81,7 +81,7 @@ public class DynamicHubOffsets {
     private int componentTypeOffset = UNINITIALIZED;
 
     @UnknownPrimitiveField(availability = BuildPhaseProvider.ReadyForCompilation.class) //
-    private int referenceMapIndexOffset = UNINITIALIZED;
+    private int compressedReferenceMapOffsetOffset = UNINITIALIZED;
     @UnknownPrimitiveField(availability = BuildPhaseProvider.ReadyForCompilation.class) //
     private int layerIdOffset = UNINITIALIZED;
 
@@ -186,7 +186,7 @@ public class DynamicHubOffsets {
     }
 
     public int getReferenceMapIndexOffset() {
-        return referenceMapIndexOffset;
+        return compressedReferenceMapOffsetOffset;
     }
 
     public int getLayerIdOffset() {
