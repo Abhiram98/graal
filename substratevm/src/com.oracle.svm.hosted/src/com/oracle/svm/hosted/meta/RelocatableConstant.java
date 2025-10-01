@@ -36,16 +36,16 @@ import jdk.vm.ci.meta.JavaKind;
 /** Wraps pointers that are subject to relocation, so their value is not known during analysis. */
 public class RelocatableConstant implements JavaConstant, TypedConstant {
 
-    private final RelocatedPointer pointer;
+    private final RelocatedPointer word;
     private final AnalysisType type;
 
     public RelocatableConstant(RelocatedPointer pointer, AnalysisType type) {
-        this.pointer = pointer;
+        this.word = pointer;
         this.type = type;
     }
 
     public RelocatedPointer getPointer() {
-        return pointer;
+        return word;
     }
 
     @Override
@@ -100,20 +100,20 @@ public class RelocatableConstant implements JavaConstant, TypedConstant {
 
     @Override
     public int hashCode() {
-        return pointer.hashCode();
+        return word.hashCode();
     }
 
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof RelocatableConstant rc) {
-            return pointer == rc.pointer;
+            return word == rc.word;
         }
         return false;
     }
 
     @Override
     public String toValueString() {
-        if (pointer instanceof MethodPointer mp) {
+        if (word instanceof MethodPointer mp) {
             return "relocatable method pointer: " + mp.getMethod().format("%H.%n(%p)") + ", permitsRewriteToPLT: " + mp.permitsRewriteToPLT();
         }
         return "relocatable constant";
