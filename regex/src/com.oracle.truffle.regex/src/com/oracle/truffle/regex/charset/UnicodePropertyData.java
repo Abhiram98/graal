@@ -133,9 +133,9 @@ public class UnicodePropertyData {
         return propAliasesCaseInsensitive.get(alias.toLowerCase());
     }
 
-    String lookupGeneralCategoryAlias(String alias, boolean caseInsensitive) {
+    String lookupGeneralCategoryAlias(String alias, boolean nameMatchingMode) {
         String name = gcAliases.get(alias);
-        if (name == null && caseInsensitive) {
+        if (name == null && nameMatchingMode) {
             return lookupGcAliasCaseInsensitive(alias);
         }
         return name;
