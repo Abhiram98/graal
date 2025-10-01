@@ -109,16 +109,16 @@ final class Target_com_oracle_truffle_espresso_jvmci_EspressoJVMCIRuntime {
     }
 
     static StaticObject lookupType(String type, ObjectKlass accessingKlass, boolean resolve, DirectCallNode objectTypeConstructor, DirectCallNode arrayTypeConstructor, DirectCallNode forBasicType,
-                    InitCheck initCheck, DirectCallNode unresolvedTypeConstructor, EspressoContext context, Meta meta) {
+                                   InitCheck initCheck, DirectCallNode createUnresolved, EspressoContext context, Meta meta) {
         ByteSequence typeDescriptor = ByteSequence.create(type);
         if (type.length() == 1) {
             JavaKind kind = JavaKind.fromPrimitiveOrVoidTypeCharOrNull(type.charAt(0));
             if (kind == null) {
-                return toJVMCIUnresolvedType(typeDescriptor, unresolvedTypeConstructor, context, meta);
+                return toJVMCIUnresolvedType(typeDescriptor, createUnresolved, context, meta);
             }
             return toJVMCIPrimitiveType(kind, forBasicType, initCheck, meta);
         }
-        return lookupNonPrimitiveType(typeDescriptor, accessingKlass, resolve, objectTypeConstructor, arrayTypeConstructor, forBasicType, initCheck, unresolvedTypeConstructor, context, meta);
+        return lookupNonPrimitiveType(typeDescriptor, accessingKlass, resolve, objectTypeConstructor, arrayTypeConstructor, forBasicType, initCheck, createUnresolved, context, meta);
     }
 
     static StaticObject lookupNonPrimitiveType(ByteSequence typeDescriptor, ObjectKlass accessingKlass, boolean resolve, DirectCallNode objectTypeConstructor, DirectCallNode arrayTypeConstructor,
