@@ -488,7 +488,7 @@ public interface FileSystem {
      * @throws SecurityException if the {@link FileSystem} implementation denied the operation
      * @since 25.0.0
      */
-    default long getUsableSpace(Path path) throws IOException {
+    default long getFileStoreUsableSpace(Path path) throws IOException {
         throw new UnsupportedOperationException("UsableSpace is not supported");
     }
 
