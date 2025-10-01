@@ -48,7 +48,7 @@ import jdk.vm.ci.meta.ResolvedJavaType;
 public abstract class InterpreterResolvedJavaType implements ResolvedJavaType {
     public static final ResolvedJavaMethod[] NO_METHODS = new ResolvedJavaMethod[0];
 
-    private final String name;
+    private final String type;
     private final Class<?> clazz;
     private final JavaConstant clazzConstant;
     private final boolean isWordType;
@@ -58,7 +58,7 @@ public abstract class InterpreterResolvedJavaType implements ResolvedJavaType {
     // Only called at build time universe creation.
     @Platforms(Platform.HOSTED_ONLY.class)
     protected InterpreterResolvedJavaType(String name, Class<?> javaClass) {
-        this.name = MetadataUtil.requireNonNull(name);
+        this.type = MetadataUtil.requireNonNull(name);
         this.clazzConstant = null;
         this.clazz = MetadataUtil.requireNonNull(javaClass);
         this.isWordType = WordBase.class.isAssignableFrom(javaClass);
@@ -66,14 +66,14 @@ public abstract class InterpreterResolvedJavaType implements ResolvedJavaType {
 
     // Called by the interpreter.
     protected InterpreterResolvedJavaType(String name, Class<?> javaClass, boolean isWordType) {
-        this.name = MetadataUtil.requireNonNull(name);
+        this.type = MetadataUtil.requireNonNull(name);
         this.clazzConstant = null;
         this.clazz = MetadataUtil.requireNonNull(javaClass);
         this.isWordType = isWordType;
     }
 
     protected InterpreterResolvedJavaType(String name, JavaConstant clazzConstant, boolean isWordType) {
-        this.name = MetadataUtil.requireNonNull(name);
+        this.type = MetadataUtil.requireNonNull(name);
         this.clazzConstant = MetadataUtil.requireNonNull(clazzConstant);
         this.clazz = null;
         this.isWordType = isWordType;
@@ -81,7 +81,7 @@ public abstract class InterpreterResolvedJavaType implements ResolvedJavaType {
 
     @Override
     public final String getName() {
-        return name;
+        return type;
     }
 
     // This is only here for performance, otherwise the clazzConstant must be unwrapped every time.
