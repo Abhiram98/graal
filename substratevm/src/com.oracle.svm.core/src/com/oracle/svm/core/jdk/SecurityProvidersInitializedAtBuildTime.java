@@ -28,7 +28,7 @@ import java.util.function.BooleanSupplier;
 
 import com.oracle.svm.core.FutureDefaultsOptions;
 
-public class JDKInitializedAtBuildTime implements BooleanSupplier {
+public class SecurityProvidersInitializedAtBuildTime implements BooleanSupplier {
     @Override
     public boolean getAsBoolean() {
         return !FutureDefaultsOptions.isJDKInitializedAtRunTime();
