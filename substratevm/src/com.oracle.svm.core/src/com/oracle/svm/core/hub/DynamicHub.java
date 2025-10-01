@@ -280,7 +280,7 @@ public final class DynamicHub implements AnnotatedElement, java.lang.reflect.Typ
     private short numClassTypes;
 
     @UnknownPrimitiveField(availability = AfterHostedUniverse.class)//
-    private short numInterfaceTypes;
+    private short numIterableInterfaceTypes;
 
     /**
      * Array containing this type's type check id information. During a type check, these slots are
@@ -688,7 +688,7 @@ public final class DynamicHub implements AnnotatedElement, java.lang.reflect.Typ
         this.typeID = typeID;
         this.typeIDDepth = NumUtil.safeToShortAE(typeCheckDepth);
         this.numClassTypes = NumUtil.safeToShortAE(numClassTypes);
-        this.numInterfaceTypes = NumUtil.safeToShortAE(numInterfaceTypes);
+        this.numIterableInterfaceTypes = NumUtil.safeToShortAE(numInterfaceTypes);
         this.openTypeWorldTypeCheckSlots = typeCheckSlots;
         this.vtable = vtable;
     }
@@ -897,7 +897,7 @@ public final class DynamicHub implements AnnotatedElement, java.lang.reflect.Typ
     }
 
     public int getNumInterfaceTypes() {
-        return numInterfaceTypes;
+        return numIterableInterfaceTypes;
     }
 
     public int[] getOpenTypeWorldTypeCheckSlots() {
