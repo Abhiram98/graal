@@ -43,13 +43,13 @@ public final class LoadMethodByIndexNode extends FixedWithNextNode implements Lo
 
     @Input protected ValueNode hub;
     @Input protected ValueNode vtableIndex;
-    @OptionalInput protected ValueNode interfaceTypeID;
+    @OptionalInput protected ValueNode interfaceID;
 
     protected LoadMethodByIndexNode(@InjectedNodeParameter WordTypes wordTypes, ValueNode hub, ValueNode vtableIndex, ValueNode interfaceTypeID) {
         super(TYPE, StampFactory.forKind(wordTypes.getWordKind()));
         this.hub = hub;
         this.vtableIndex = vtableIndex;
-        this.interfaceTypeID = interfaceTypeID;
+        this.interfaceID = interfaceTypeID;
     }
 
     public ValueNode getHub() {
@@ -61,7 +61,7 @@ public final class LoadMethodByIndexNode extends FixedWithNextNode implements Lo
     }
 
     public ValueNode getInterfaceTypeID() {
-        return interfaceTypeID;
+        return interfaceID;
     }
 
     @NodeIntrinsic
