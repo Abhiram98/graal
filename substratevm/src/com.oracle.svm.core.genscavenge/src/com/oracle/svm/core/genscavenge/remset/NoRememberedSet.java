@@ -95,7 +95,7 @@ public final class NoRememberedSet implements RememberedSet {
     }
 
     @Override
-    public UnsignedWord getObjectStartOffset(Pointer objPtr) {
+    public UnsignedWord setObjectStartOffsetOfUnalignedChunk(Pointer objPtr) {
         return getHeaderSizeOfUnalignedChunk();
     }
 
