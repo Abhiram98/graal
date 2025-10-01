@@ -447,7 +447,7 @@ public interface FileSystem {
      * @throws SecurityException if the {@link FileSystem} implementation denied the operation
      * @since 25.0.0
      */
-    default long getTotalSpace(Path path) throws IOException {
+    default long getFileStoreTotalSpace(Path path) throws IOException {
         throw new UnsupportedOperationException("TotalSpace is not supported");
     }
 
