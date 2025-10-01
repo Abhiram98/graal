@@ -49,7 +49,7 @@ public final class InterpreterConstantPool extends com.oracle.svm.espresso.class
 
     private final InterpreterResolvedObjectType holder;
     // Assigned after analysis.
-    @UnknownObjectField(types = Object[].class) private Object[] entries;
+    @UnknownObjectField(types = Object[].class) private Object[] cachedEntries;
 
     Object objAt(int cpi) {
         if (cpi == 0) {
@@ -60,13 +60,13 @@ public final class InterpreterConstantPool extends com.oracle.svm.espresso.class
             // where an appropriate error should be thrown.
             throw VMError.shouldNotReachHere("Cannot resolve CP entry 0");
         }
-        return entries[cpi];
+        return cachedEntries[cpi];
     }
 
     private InterpreterConstantPool(InterpreterResolvedObjectType holder, Object[] entries) {
         super(new byte[]{}, new int[]{}, Symbol.EMPTY_ARRAY, 0, 0);
         this.holder = MetadataUtil.requireNonNull(holder);
-        this.entries = MetadataUtil.requireNonNull(entries);
+        this.cachedEntries = MetadataUtil.requireNonNull(entries);
     }
 
     @VisibleForSerialization
@@ -76,7 +76,7 @@ public final class InterpreterConstantPool extends com.oracle.svm.espresso.class
 
     @Override
     public int length() {
-        return entries.length;
+        return cachedEntries.length;
     }
 
     @Override
@@ -129,7 +129,7 @@ public final class InterpreterConstantPool extends com.oracle.svm.espresso.class
     @VisibleForSerialization
     @Platforms(Platform.HOSTED_ONLY.class)
     public Object[] getEntries() {
-        return entries;
+        return cachedEntries;
     }
 
     public InterpreterResolvedObjectType getHolder() {
