@@ -1391,9 +1391,9 @@ final class HotSpotToNativeServiceGenerator extends AbstractNativeServiceGenerat
             }
         }
 
-        private static final class RawReferenceSnippet extends HotSpotToNativeMarshallerSnippet {
+        private static final class PeerReferenceSnippet extends HotSpotToNativeMarshallerSnippet {
 
-            RawReferenceSnippet(HotSpotToNativeServiceGenerator generator, MarshallerData marshallerData) {
+            PeerReferenceSnippet(HotSpotToNativeServiceGenerator generator, MarshallerData marshallerData) {
                 super(generator, marshallerData);
             }
 
